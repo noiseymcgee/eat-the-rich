@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://dhkh4qqs1oxbq"]
+
+[ext_resource type="Script" uid="uid://cino3btttjtki" path="res://Scenes/main_menu.gd" id="1_1ehe0"]
+[ext_resource type="Texture2D" uid="uid://cdd3vbsgnywl8" path="res://Assets/Textures/eatTheRich.png" id="1_28flt"]
+[ext_resource type="AudioStream" uid="uid://cqa6bdnt4uyot" path="res://Assets/noBeatLeftBehind2.mp3" id="3_ce3w2"]
+[ext_resource type="FontFile" uid="uid://bdolc22dr2lpm" path="res://Assets/PixelOperator8-Bold.ttf" id="4_ce3w2"]
+
+[sub_resource type="Theme" id="Theme_fst0b"]
+default_font = ExtResource("4_ce3w2")
+default_font_size = 32
+
+[node name="main_menu" type="Control" unique_id=302311401]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_1ehe0")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1085115618]
+layout_mode = 0
+offset_left = -59.0
+offset_top = -62.0
+offset_right = 1221.0
+offset_bottom = 658.0
+texture = ExtResource("1_28flt")
+
+[node name="NoBeatLeftBehind2" type="AudioStreamPlayer" parent="." unique_id=1670563931]
+stream = ExtResource("3_ce3w2")
+pitch_scale = 0.94
+autoplay = true
+
+[node name="PlayButton" type="Button" parent="." unique_id=625495915]
+z_index = 1
+layout_mode = 0
+offset_left = 432.0
+offset_top = 599.0
+offset_right = 635.0
+offset_bottom = 640.0
+theme = SubResource("Theme_fst0b")
+text = "Play"
+flat = true
+
+[connection signal="pressed" from="PlayButton" to="." method="_on_play_button_pressed"]

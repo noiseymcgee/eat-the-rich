@@ -1,0 +1,125 @@
+[gd_scene format=3 uid="uid://bdclj4vbh5h4c"]
+
+[ext_resource type="Script" uid="uid://rtcrhkpdqlaa" path="res://Scenes/slot_machine.gd" id="1_jd2m2"]
+[ext_resource type="Texture2D" uid="uid://u4fgcix5smlu" path="res://Assets/Textures/SlotMachine/0001.png" id="1_pxobf"]
+[ext_resource type="Texture2D" uid="uid://dvmmfi6ib88cb" path="res://Assets/Textures/SlotMachine/0002.png" id="2_jd2m2"]
+[ext_resource type="Texture2D" uid="uid://dd16i8qbgakeu" path="res://Assets/Textures/SlotMachine/0003.png" id="3_beykt"]
+[ext_resource type="Texture2D" uid="uid://bumt0n4fi8q7b" path="res://Assets/Textures/SlotMachine/0004.png" id="4_r2sj1"]
+[ext_resource type="Texture2D" uid="uid://du8o1qx2kymey" path="res://Assets/Textures/SlotMachine/0005.png" id="5_85pn6"]
+[ext_resource type="Texture2D" uid="uid://blbf7sdxdo20" path="res://Assets/Textures/SlotMachine/0006.png" id="6_n3bvv"]
+[ext_resource type="Texture2D" uid="uid://dbjh2iphocf3n" path="res://Assets/Textures/SlotMachine/0007.png" id="7_3t7lq"]
+[ext_resource type="Texture2D" uid="uid://dvjmpxv2fge38" path="res://Assets/Textures/SlotMachine/0008.png" id="8_j2yyh"]
+[ext_resource type="AudioStream" uid="uid://ddlrrcw4nl034" path="res://Assets/Sounds/118240__pierrecartoons1979__slot-maching-major-9.mp3" id="10_beykt"]
+[ext_resource type="AudioStream" uid="uid://4o3f5iufybg3" path="res://Assets/Sounds/316931__timbre__lever-pull-one-armed-bandit-from-freesound-316887-by-ylearkisto.mp3" id="11_r2sj1"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4jhj3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_pxobf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_jd2m2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_beykt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_r2sj1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_85pn6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_n3bvv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_3t7lq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_j2yyh")
+}],
+"loop": 0,
+"name": &"activate",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_pxobf")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_j2yyh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_n3bvv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_r2sj1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_jd2m2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_pxobf")
+}],
+"loop": 0,
+"name": &"reset",
+"speed": 5.0
+}]
+
+[node name="SlotMachine" type="Node2D" unique_id=952586580]
+z_index = 1
+script = ExtResource("1_jd2m2")
+
+[node name="SlotMachineSprite" type="AnimatedSprite2D" parent="." unique_id=656121920]
+scale = Vector2(7.5, 7.5)
+sprite_frames = SubResource("SpriteFrames_4jhj3")
+animation = &"activate"
+autoplay = "idle"
+metadata/_edit_lock_ = true
+
+[node name="SlotsNode" type="Node2D" parent="." unique_id=382111747]
+
+[node name="Slot1" type="Sprite2D" parent="SlotsNode" unique_id=954929605]
+position = Vector2(-110.99999, -49.999996)
+scale = Vector2(0.51, 0.51)
+
+[node name="Slot2" type="Sprite2D" parent="SlotsNode" unique_id=279879147]
+position = Vector2(-2.9999924, -49.999996)
+scale = Vector2(0.51, 0.51)
+
+[node name="Slot3" type="Sprite2D" parent="SlotsNode" unique_id=808502114]
+position = Vector2(106, -49.999996)
+scale = Vector2(0.51, 0.51)
+
+[node name="ReactivateSlotsTimer" type="Timer" parent="." unique_id=240276038]
+wait_time = 3.0
+one_shot = true
+
+[node name="Button" type="Button" parent="." unique_id=1611649572]
+offset_left = -338.0
+offset_top = -246.0
+offset_right = -260.0
+offset_bottom = -174.0
+flat = true
+
+[node name="slotMachineSound" type="AudioStreamPlayer" parent="." unique_id=93868673]
+stream = ExtResource("10_beykt")
+volume_db = -24.52
+pitch_scale = 0.74
+
+[node name="lever" type="AudioStreamPlayer" parent="." unique_id=1399066890]
+stream = ExtResource("11_r2sj1")
+
+[node name="RandomSlotTimer" type="Timer" parent="." unique_id=1807385688]
+wait_time = 5.0
+one_shot = true
+
+[connection signal="timeout" from="ReactivateSlotsTimer" to="." method="_on_reactivate_slots_timer_timeout"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="timeout" from="RandomSlotTimer" to="." method="_on_random_slot_timer_timeout"]

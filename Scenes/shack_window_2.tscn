@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bts1kjier4iuk"]
+
+[ext_resource type="Texture2D" uid="uid://d3txmu6lql1jk" path="res://Assets/Textures/shackWindow.png" id="1_su7xg"]
+
+[node name="shack_window2" type="Node2D" unique_id=36965402]
+
+[node name="ShackWindowSprite" type="Sprite2D" parent="." unique_id=885938132]
+z_index = 1
+position = Vector2(576, 322)
+scale = Vector2(9.065, 9.065)
+texture = ExtResource("1_su7xg")
+
+[node name="Sky" type="ColorRect" parent="." unique_id=918519242]
+z_index = -2
+offset_left = 19.0
+offset_right = 1151.0
+offset_bottom = 648.0
+color = Color(0.007223304, 0.05951217, 0.05694265, 1)
+
+[node name="Ground" type="ColorRect" parent="." unique_id=675913894]
+z_index = -2
+offset_top = 396.0
+offset_right = 1145.0
+offset_bottom = 648.0
+color = Color(0.10514853, 0.29451978, 0.13680083, 1)

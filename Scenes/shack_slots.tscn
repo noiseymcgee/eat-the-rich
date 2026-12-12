@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://bgwmjiq26pp8w"]
+
+[ext_resource type="PackedScene" uid="uid://bdclj4vbh5h4c" path="res://Scenes/slot_machine.tscn" id="1_34463"]
+[ext_resource type="Script" uid="uid://ckn7dblqryvum" path="res://Scenes/shack_slots.gd" id="1_kpk3d"]
+[ext_resource type="Texture2D" uid="uid://2a0qsgawiigf" path="res://Assets/Textures/RightArrow.png" id="3_j3tv5"]
+[ext_resource type="FontFile" uid="uid://bdolc22dr2lpm" path="res://Assets/PixelOperator8-Bold.ttf" id="4_guxpb"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_rlj2v"]
+font = ExtResource("4_guxpb")
+font_size = 64
+
+[node name="shack_slots" type="Node2D" unique_id=1259229540]
+script = ExtResource("1_kpk3d")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=140341836]
+offset_left = -17.0
+offset_top = -4.0
+offset_right = 1151.0
+offset_bottom = 660.0
+color = Color(0.31237411, 0.19536057, 0, 1)
+
+[node name="SlotMachine" parent="." unique_id=952586580 node_paths=PackedStringArray("tutorial") instance=ExtResource("1_34463")]
+position = Vector2(582, 366)
+tutorial = NodePath("../slotsTutorial")
+
+[node name="RightArrow" type="Button" parent="." unique_id=770685548]
+z_index = 1
+offset_left = 1037.0
+offset_top = 328.0
+offset_right = 1057.9424
+offset_bottom = 342.24084
+scale = Vector2(4.775, 4.775)
+flat = true
+
+[node name="TextureRect" type="TextureRect" parent="RightArrow" unique_id=524391632]
+z_index = 1
+layout_mode = 0
+offset_left = -5.863877
+offset_top = -9.005235
+offset_right = 26.136124
+offset_bottom = 22.994766
+texture = ExtResource("3_j3tv5")
+metadata/_edit_lock_ = true
+
+[node name="slotsTutorial" type="Label" parent="." unique_id=733027370]
+visible = false
+z_index = 2
+offset_left = 136.0
+offset_top = 587.0
+offset_right = 3056.0
+offset_bottom = 651.0
+scale = Vector2(0.3, 0.3)
+text = "Click on the levers red part to activate the machine"
+label_settings = SubResource("LabelSettings_rlj2v")
+
+[connection signal="pressed" from="RightArrow" to="." method="_on_right_arrow_pressed"]

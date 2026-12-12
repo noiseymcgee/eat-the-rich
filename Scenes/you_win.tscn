@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://6cior6h3gqyu"]
+
+[ext_resource type="FontFile" uid="uid://bdolc22dr2lpm" path="res://Assets/PixelOperator8-Bold.ttf" id="1_n5sj7"]
+[ext_resource type="AudioStream" uid="uid://cj5y10bhbljtu" path="res://Assets/Sounds/winMusic.wav" id="2_ynpw4"]
+[ext_resource type="Script" uid="uid://cmo2lohwmyq0i" path="res://Scenes/next_night.gd" id="3_vmhid"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ynpw4"]
+font = ExtResource("1_n5sj7")
+font_size = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_3dy3g"]
+font = ExtResource("1_n5sj7")
+font_size = 18
+
+[node name="you_win" type="Control" unique_id=2130151589]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1746192008]
+layout_mode = 0
+offset_left = -1.0
+offset_top = -4.0
+offset_right = 1171.0
+offset_bottom = 684.0
+color = Color(0, 0, 0, 1)
+
+[node name="Amount" type="Label" parent="." unique_id=535265957]
+layout_mode = 0
+offset_left = 256.0
+offset_top = 285.0
+offset_right = 936.0
+offset_bottom = 320.0
+text = "You've Payed Your Bills!"
+label_settings = SubResource("LabelSettings_ynpw4")
+vertical_alignment = 1
+
+[node name="WinMusic" type="AudioStreamPlayer" parent="." unique_id=914416149]
+stream = ExtResource("2_ynpw4")
+autoplay = true
+
+[node name="NextNight" type="Button" parent="." unique_id=1266558033]
+layout_mode = 0
+offset_left = 435.0
+offset_top = 398.0
+offset_right = 479.5245
+offset_bottom = 406.0
+scale = Vector2(6.94, 6.94)
+script = ExtResource("3_vmhid")
+
+[node name="Label" type="Label" parent="NextNight" unique_id=1036056272]
+layout_mode = 0
+offset_left = 10.951009
+offset_top = 2.017292
+offset_right = 172.951
+offset_bottom = 21.017292
+scale = Vector2(0.195, 0.195)
+text = "Night 2"
+label_settings = SubResource("LabelSettings_3dy3g")
+
+[connection signal="pressed" from="NextNight" to="NextNight" method="_on_pressed"]

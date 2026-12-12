@@ -1,0 +1,124 @@
+[gd_scene format=3 uid="uid://bnwy62cecgccm"]
+
+[ext_resource type="Texture2D" uid="uid://d3txmu6lql1jk" path="res://Assets/Textures/shackWindow.png" id="1_btckq"]
+[ext_resource type="Script" uid="uid://rr8or6a31qup" path="res://Scenes/shack_window.gd" id="1_s4o3g"]
+[ext_resource type="Texture2D" uid="uid://bqrqsswuiynbw" path="res://Assets/Textures/gunIdleDithered.png" id="3_i2bwe"]
+[ext_resource type="Script" uid="uid://b5gecks3cqpqh" path="res://Scenes/pistol.gd" id="4_ywjdg"]
+[ext_resource type="Texture2D" uid="uid://2a0qsgawiigf" path="res://Assets/Textures/RightArrow.png" id="5_gvuok"]
+[ext_resource type="AudioStream" uid="uid://04sgkkohb6nl" path="res://Assets/Sounds/gun.mp3" id="5_lkdmc"]
+[ext_resource type="AudioStream" uid="uid://drevelfb4x7be" path="res://Assets/Sounds/gunClick.wav" id="6_4d4ca"]
+[ext_resource type="Texture2D" uid="uid://xh45p3njv5si" path="res://Assets/Textures/LeftArrow.png" id="6_gpbbt"]
+[ext_resource type="FontFile" uid="uid://bdolc22dr2lpm" path="res://Assets/PixelOperator8-Bold.ttf" id="7_8emsl"]
+[ext_resource type="PackedScene" uid="uid://c72c00vduf0jl" path="res://Scenes/zombie_kill.tscn" id="7_gpbbt"]
+[ext_resource type="AudioStream" uid="uid://ckw0prwmeevp0" path="res://Assets/Sounds/nightAmbience.wav" id="10_i2bwe"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_4jhj3"]
+font = ExtResource("7_8emsl")
+
+[node name="ShackWindow" type="Node2D" unique_id=1522590080]
+script = ExtResource("1_s4o3g")
+
+[node name="ShackWindowSprite" type="Sprite2D" parent="." unique_id=143820931]
+z_index = 1
+position = Vector2(576, 322)
+scale = Vector2(9.065, 9.065)
+texture = ExtResource("1_btckq")
+
+[node name="Pistol" type="Sprite2D" parent="." unique_id=338579249]
+z_index = 1
+position = Vector2(572, 382)
+scale = Vector2(6.41, 6.41)
+texture = ExtResource("3_i2bwe")
+script = ExtResource("4_ywjdg")
+
+[node name="RayCast2D" type="RayCast2D" parent="Pistol" unique_id=413916306]
+position = Vector2(1.4040562, 46.957882)
+target_position = Vector2(0, -5)
+collide_with_areas = true
+
+[node name="Gun" type="AudioStreamPlayer" parent="Pistol" unique_id=560332051]
+stream = ExtResource("5_lkdmc")
+
+[node name="GunClick" type="AudioStreamPlayer" parent="Pistol" unique_id=85366789]
+stream = ExtResource("6_4d4ca")
+
+[node name="gunTutorial" type="Label" parent="Pistol" unique_id=161387706]
+visible = false
+offset_left = -62.402504
+offset_top = 27.769114
+offset_right = 363.5975
+offset_bottom = 50.76911
+scale = Vector2(0.3, 0.3)
+text = "Click on zombies to shoot them"
+label_settings = SubResource("LabelSettings_4jhj3")
+
+[node name="Sky" type="ColorRect" parent="." unique_id=312973146]
+z_index = -3
+offset_left = 19.0
+offset_right = 1151.0
+offset_bottom = 648.0
+color = Color(0.007223304, 0.05951217, 0.05694265, 1)
+metadata/_edit_lock_ = true
+
+[node name="Ground" type="ColorRect" parent="." unique_id=410232451]
+z_index = -3
+offset_top = 396.0
+offset_right = 1145.0
+offset_bottom = 648.0
+color = Color(0.10514853, 0.29451978, 0.13680083, 1)
+metadata/_edit_lock_ = true
+
+[node name="RightArrow" type="Button" parent="." unique_id=783729859]
+z_index = 1
+offset_left = 1037.0
+offset_top = 328.0
+offset_right = 1057.9424
+offset_bottom = 342.24084
+scale = Vector2(4.775, 4.775)
+flat = true
+
+[node name="TextureRect" type="TextureRect" parent="RightArrow" unique_id=673937946]
+z_index = 1
+layout_mode = 0
+offset_left = -5.863877
+offset_top = -9.005235
+offset_right = 26.136124
+offset_bottom = 22.994766
+texture = ExtResource("5_gvuok")
+metadata/_edit_lock_ = true
+
+[node name="LeftArrow" type="Button" parent="." unique_id=933448054]
+z_index = 1
+offset_left = 21.000183
+offset_top = 328.0
+offset_right = 41.942566
+offset_bottom = 342.24084
+scale = Vector2(4.775, 4.775)
+flat = true
+
+[node name="TextureRect" type="TextureRect" parent="LeftArrow" unique_id=1464293791]
+z_index = 1
+layout_mode = 0
+offset_left = -5.863877
+offset_top = -9.005235
+offset_right = 26.136124
+offset_bottom = 22.994766
+texture = ExtResource("6_gpbbt")
+metadata/_edit_lock_ = true
+
+[node name="Zombies" type="Node2D" parent="." unique_id=358156387]
+
+[node name="ZombieKill" parent="." unique_id=678001470 instance=ExtResource("7_gpbbt")]
+visible = false
+z_index = 1
+position = Vector2(592.00006, 332)
+scale = Vector2(0.625, 0.625)
+
+[node name="NightAmbience" type="AudioStreamPlayer" parent="." unique_id=2058022464]
+stream = ExtResource("10_i2bwe")
+pitch_scale = 0.71
+autoplay = true
+
+[connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
+[connection signal="pressed" from="RightArrow" to="." method="_on_right_arrow_pressed"]
+[connection signal="pressed" from="LeftArrow" to="." method="_on_left_arrow_pressed"]

@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://c72c00vduf0jl"]
+
+[ext_resource type="Texture2D" uid="uid://dnqjg7x2af4kq" path="res://Assets/Textures/Zombie/0001.png" id="1_b88sm"]
+[ext_resource type="Texture2D" uid="uid://n4nvldn6uhcg" path="res://Assets/Textures/Zombie/0002.png" id="2_0ic7b"]
+[ext_resource type="Texture2D" uid="uid://1tv6xpxuajp7" path="res://Assets/Textures/Zombie/0003.png" id="3_iyive"]
+[ext_resource type="Texture2D" uid="uid://55u6q7d1mst" path="res://Assets/Textures/Zombie/0004.png" id="4_hulfd"]
+[ext_resource type="Texture2D" uid="uid://c6l7c2wtj1um2" path="res://Assets/Textures/Zombie/0005.png" id="5_12ynq"]
+[ext_resource type="AudioStream" uid="uid://ytkb5v6xrbpw" path="res://Assets/Sounds/scream.mp3" id="6_0ic7b"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4jhj3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_b88sm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_0ic7b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_iyive")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_hulfd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_12ynq")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 10.0
+}]
+
+[node name="ZombieKill" type="AnimatedSprite2D" unique_id=678001470]
+scale = Vector2(1.405, 1.405)
+sprite_frames = SubResource("SpriteFrames_4jhj3")
+frame = 4
+frame_progress = 1.0
+
+[node name="Sound" type="AudioStreamPlayer" parent="." unique_id=2102473187]
+stream = ExtResource("6_0ic7b")
+
+[connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]

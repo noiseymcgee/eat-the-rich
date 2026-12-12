@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://b3nh7rmjknvih"]
+
+[ext_resource type="Script" uid="uid://cn656u42puoap" path="res://Scenes/you_lose.gd" id="1_rl728"]
+[ext_resource type="AudioStream" uid="uid://buvswgt1v630d" path="res://Assets/Sounds/loserAudio.mp3" id="1_tpxky"]
+
+[node name="you_lose" type="Control" unique_id=50180983]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rl728")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1426922610]
+layout_mode = 0
+offset_right = 1172.0
+offset_bottom = 688.0
+color = Color(0, 0, 0, 1)
+
+[node name="LoserAudio" type="AudioStreamPlayer" parent="." unique_id=463272665]
+stream = ExtResource("1_tpxky")
+autoplay = true

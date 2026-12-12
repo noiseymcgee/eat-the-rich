@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://bxeuuw3v64c0e"]
+
+[ext_resource type="Texture2D" uid="uid://baur4gi8xkgbe" path="res://Assets/Textures/zombieFrame1.png" id="1_h3kin"]
+[ext_resource type="Script" uid="uid://uim1mi5fokcm" path="res://Scenes/zombie.gd" id="1_iyl7r"]
+[ext_resource type="Texture2D" uid="uid://dhfvgneffjter" path="res://Assets/Textures/zombieFrame2.png" id="2_n70j1"]
+[ext_resource type="FontFile" uid="uid://bdolc22dr2lpm" path="res://Assets/PixelOperator8-Bold.ttf" id="4_vy0uf"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_h3kin"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_h3kin")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_n70j1")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.5
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vy0uf"]
+radius = 21.0
+height = 54.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_4jhj3"]
+font = ExtResource("4_vy0uf")
+font_color = Color(0.8367467, 0, 0.1806277, 1)
+
+[node name="Zombie" type="CharacterBody2D" unique_id=2131100577 groups=["enemy"]]
+z_index = -1
+collision_layer = 3
+collision_mask = 3
+collision_priority = 2.0
+script = ExtResource("1_iyl7r")
+
+[node name="ZombieSprite" type="AnimatedSprite2D" parent="." unique_id=1892838333]
+sprite_frames = SubResource("SpriteFrames_h3kin")
+autoplay = "default"
+frame = 1
+frame_progress = 0.14182329
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=850524849]
+z_index = 2
+y_sort_enabled = true
+shape = SubResource("CapsuleShape2D_vy0uf")
+debug_color = Color(0, 0.6, 0.69803923, 0)
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=2091260554]
+priority = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=509756578]
+z_index = 2
+y_sort_enabled = true
+shape = SubResource("CapsuleShape2D_vy0uf")
+disabled = true
+debug_color = Color(0, 0.6, 0.69803923, 0)
+
+[node name="HealthLabel" type="Label" parent="." unique_id=783793713]
+offset_left = -8.0
+offset_top = -46.0
+offset_right = 8.0
+offset_bottom = -30.0
+text = "3"
+label_settings = SubResource("LabelSettings_4jhj3")

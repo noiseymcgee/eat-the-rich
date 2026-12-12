@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://dghvk4a56e2xx"]
+
+[ext_resource type="PackedScene" uid="uid://bnwy62cecgccm" path="res://Scenes/shack_window.tscn" id="1_l756w"]
+[ext_resource type="FontFile" uid="uid://bdolc22dr2lpm" path="res://Assets/PixelOperator8-Bold.ttf" id="2_0e3vx"]
+[ext_resource type="Script" uid="uid://c6fs6xl5p8guc" path="res://Scenes/money.gd" id="2_mgc0q"]
+[ext_resource type="Script" uid="uid://dn882hkx8jas" path="res://Scenes/bullets.gd" id="6_6y7pd"]
+[ext_resource type="PackedScene" uid="uid://ckqip4wekte34" path="res://Scenes/shack_computer.tscn" id="6_18r40"]
+[ext_resource type="Texture2D" uid="uid://bum6j4o3veej7" path="res://Assets/Textures/bullets.png" id="6_bb2iq"]
+[ext_resource type="PackedScene" uid="uid://bgwmjiq26pp8w" path="res://Scenes/shack_slots.tscn" id="7_6y7pd"]
+[ext_resource type="Script" uid="uid://bh70l50hb3m4n" path="res://Scenes/fade.gd" id="8_6y7pd"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_4jhj3"]
+font = ExtResource("2_0e3vx")
+font_size = 32
+font_color = Color(0.39780748, 0.9069432, 0.30951667, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_18r40"]
+font = ExtResource("2_0e3vx")
+font_size = 32
+font_color = Color(0.9999998, 0.7623279, 0.2527201, 1)
+
+[node name="MainGame" type="Node2D" unique_id=1053823184]
+
+[node name="ShackWindow" parent="." unique_id=1522590080 node_paths=PackedStringArray("rightArrowNode", "leftArrowNode") instance=ExtResource("1_l756w")]
+position = Vector2(0, 3)
+rightArrowNode = NodePath("../shack_computer")
+leftArrowNode = NodePath("../shack_slots")
+
+[node name="Money" type="Control" parent="." unique_id=1097234508]
+z_index = 1
+layout_mode = 3
+anchors_preset = 0
+offset_left = 677.0
+offset_top = 112.0
+offset_right = 729.0
+offset_bottom = 155.0
+mouse_filter = 2
+script = ExtResource("2_mgc0q")
+
+[node name="MoneyLabel" type="Label" parent="Money" unique_id=1131516562]
+z_index = 1
+layout_mode = 0
+offset_left = -146.0
+offset_top = -105.0
+offset_right = -80.0
+offset_bottom = 16.0
+text = "$0"
+label_settings = SubResource("LabelSettings_4jhj3")
+autowrap_mode = 2
+
+[node name="shack_computer" parent="." unique_id=1902357767 node_paths=PackedStringArray("moneyText", "leftArrowNode") instance=ExtResource("6_18r40")]
+visible = false
+moneyText = NodePath("../Money")
+leftArrowNode = NodePath("../ShackWindow")
+
+[node name="shack_slots" parent="." unique_id=1259229540 node_paths=PackedStringArray("rightArrowNode") instance=ExtResource("7_6y7pd")]
+visible = false
+rightArrowNode = NodePath("../ShackWindow")
+
+[node name="Bullets" type="Label" parent="." unique_id=515021970]
+z_index = 1
+offset_left = 72.0
+offset_top = 606.0
+offset_right = 168.0
+offset_bottom = 638.0
+text = "20"
+label_settings = SubResource("LabelSettings_18r40")
+script = ExtResource("6_6y7pd")
+
+[node name="TextureRect" type="TextureRect" parent="Bullets" unique_id=89153439]
+layout_mode = 0
+offset_left = -68.0
+offset_top = -9.000008
+offset_right = 170.0
+offset_bottom = 150.0
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("6_bb2iq")
+
+[node name="Fade" type="ColorRect" parent="." unique_id=1946509332]
+z_index = 3
+offset_right = 1183.0
+offset_bottom = 665.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+script = ExtResource("8_6y7pd")
+
+[connection signal="visibility_changed" from="shack_slots" to="shack_slots" method="_on_visibility_changed"]
